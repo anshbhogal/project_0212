@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 import networkx as nx
 import sys
 import os
+import seaborn as sns
 
 # Add the src directory to the Python path
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
@@ -18,7 +19,7 @@ st.title("Collatz Conjecture Exploration")
 
 # Load data and train models (cached for performance)
 @st.cache_data
-def load_data_and_train_models():
+def load_data_and_train_models(cache_buster):
     df = load_and_clean_data(file_path='data/collatz_data.csv') # Adjust path for app context
     df_features = feature_engineering(df.copy())
     X, y_length, y_max_value = target_selection(df_features)
@@ -37,7 +38,7 @@ def load_data_and_train_models():
     
     return df, lr_model_length, rf_model_length, lr_model_max_value, rf_model_max_value
 
-df_raw, lr_model_length, rf_model_length, lr_model_max_value, rf_model_max_value = load_data_and_train_models()
+df_raw, lr_model_length, rf_model_length, lr_model_max_value, rf_model_max_value = load_data_and_train_models(cache_buster=1)
 
 
 st.sidebar.header("Input a Number")
@@ -57,7 +58,6 @@ if number:
     st.subheader("Machine Learning Predictions")
     # Prepare input for prediction
     input_data = pd.DataFrame({
-        'start_number': [number],
         'log_start_number': [np.log(number)],
         'is_even': [1 if number % 2 == 0 else 0],
         'bit_count': [bin(number).count('1')],
