@@ -95,7 +95,10 @@ This app allows you to:
 
 *   `collatz_data.csv`: Dataset of Collatz sequence metrics.
 *   Jupyter notebooks (`.ipynb`): For exploration and detailed analysis (currently, static plots are generated directly).
-*   Visualizations: Scatter plots, log-log plots, Collatz tree diagram.
+*   Visualizations: 
+    *   Collatz Tree: ![Collatz Tree](notebooks/collatz_tree.png)
+    *   Sequence Length vs. Starting Number: ![Sequence Length vs. N](notebooks/length_vs_n_scatter.png)
+    *   Max Value vs. Starting Number: ![Max Value vs. N](notebooks/max_value_vs_n_loglog.png)
 *   Machine Learning Models: Trained models for sequence length and max value prediction, along with feature importance analysis.
 *   Interactive Web App: A Streamlit application for real-time exploration.
 *   Project Report: This `README.md` serves as a summary report.
